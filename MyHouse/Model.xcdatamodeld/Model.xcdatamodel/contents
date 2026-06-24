@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22000" systemVersion="23A000" minimumToolsVersion="Automatic" sourceLanguage="Swift" usedWithCloudKit="true" userDefinedModelVersionIdentifier="">
+    <entity name="House" representedClassName="House" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="name" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="assets" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Asset" inverseName="house" inverseEntity="Asset"/>
+        <relationship name="contractors" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Contractor" inverseName="house" inverseEntity="Contractor"/>
+        <relationship name="floorPlans" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="FloorPlan" inverseName="house" inverseEntity="FloorPlan"/>
+        <relationship name="notes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Note" inverseName="house" inverseEntity="Note"/>
+        <relationship name="places" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Place" inverseName="house" inverseEntity="Place"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="MaintenanceTask" inverseName="house" inverseEntity="MaintenanceTask"/>
+    </entity>
+    <entity name="Asset" representedClassName="Asset" syncable="YES">
+        <attribute name="brand" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="category" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="installedOn" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="lifespanYears" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="model" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="name" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="notes" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="serial" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="contacts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ContactLink" inverseName="asset" inverseEntity="ContactLink"/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="assets" inverseEntity="House"/>
+        <relationship name="linkedNotes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Note" inverseName="asset" inverseEntity="Note"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Photo" inverseName="asset" inverseEntity="Photo"/>
+        <relationship name="tasks" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="MaintenanceTask" inverseName="asset" inverseEntity="MaintenanceTask"/>
+    </entity>
+    <entity name="MaintenanceTask" representedClassName="MaintenanceTask" syncable="YES">
+        <attribute name="category" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="intervalCount" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="intervalUnitRaw" optional="NO" attributeType="String" defaultValueString="month"/>
+        <attribute name="lastDone" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="notes" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="notifID" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="seasonRaw" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="title" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="asset" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Asset" inverseName="tasks" inverseEntity="Asset"/>
+        <relationship name="contacts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ContactLink" inverseName="task" inverseEntity="ContactLink"/>
+        <relationship name="history" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="TaskCompletion" inverseName="task" inverseEntity="TaskCompletion"/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="tasks" inverseEntity="House"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Photo" inverseName="task" inverseEntity="Photo"/>
+    </entity>
+    <entity name="TaskCompletion" representedClassName="TaskCompletion" syncable="YES">
+        <attribute name="doneOn" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="note" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="task" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MaintenanceTask" inverseName="history" inverseEntity="MaintenanceTask"/>
+    </entity>
+    <entity name="Note" representedClassName="Note" syncable="YES">
+        <attribute name="body" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="title" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="asset" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Asset" inverseName="linkedNotes" inverseEntity="Asset"/>
+        <relationship name="contacts" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ContactLink" inverseName="note" inverseEntity="ContactLink"/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="notes" inverseEntity="House"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Photo" inverseName="note" inverseEntity="Photo"/>
+        <relationship name="tags" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Tag" inverseName="notes" inverseEntity="Tag"/>
+    </entity>
+    <entity name="Photo" representedClassName="Photo" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="data" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="isVideo" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="asset" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Asset" inverseName="photos" inverseEntity="Asset"/>
+        <relationship name="note" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Note" inverseName="photos" inverseEntity="Note"/>
+        <relationship name="place" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Place" inverseName="photos" inverseEntity="Place"/>
+        <relationship name="task" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MaintenanceTask" inverseName="photos" inverseEntity="MaintenanceTask"/>
+    </entity>
+    <entity name="Tag" representedClassName="Tag" syncable="YES">
+        <attribute name="name" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="notes" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Note" inverseName="tags" inverseEntity="Note"/>
+    </entity>
+    <entity name="Contractor" representedClassName="Contractor" syncable="YES">
+        <attribute name="company" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="contactIdentifier" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="name" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="notes" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="phone" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="trade" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="contractors" inverseEntity="House"/>
+        <relationship name="links" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="ContactLink" inverseName="contractor" inverseEntity="ContactLink"/>
+    </entity>
+    <entity name="ContactLink" representedClassName="ContactLink" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="roleLabel" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="asset" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Asset" inverseName="contacts" inverseEntity="Asset"/>
+        <relationship name="contractor" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Contractor" inverseName="links" inverseEntity="Contractor"/>
+        <relationship name="note" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Note" inverseName="contacts" inverseEntity="Note"/>
+        <relationship name="task" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="MaintenanceTask" inverseName="contacts" inverseEntity="MaintenanceTask"/>
+    </entity>
+    <entity name="Place" representedClassName="Place" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="details" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="isSecret" optional="NO" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="kindRaw" optional="NO" attributeType="String" defaultValueString="other"/>
+        <attribute name="location" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="shutoffRaw" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="title" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="breakers" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Breaker" inverseName="place" inverseEntity="Breaker"/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="places" inverseEntity="House"/>
+        <relationship name="photos" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Photo" inverseName="place" inverseEntity="Photo"/>
+        <relationship name="pins" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Pin" inverseName="place" inverseEntity="Pin"/>
+    </entity>
+    <entity name="Breaker" representedClassName="Breaker" syncable="YES">
+        <attribute name="label" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="notes" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="number" optional="NO" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="place" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Place" inverseName="breakers" inverseEntity="Place"/>
+    </entity>
+    <entity name="FloorPlan" representedClassName="FloorPlan" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="imageData" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <attribute name="name" optional="NO" attributeType="String" defaultValueString=""/>
+        <relationship name="house" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="House" inverseName="floorPlans" inverseEntity="House"/>
+        <relationship name="pins" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="Pin" inverseName="plan" inverseEntity="Pin"/>
+    </entity>
+    <entity name="Pin" representedClassName="Pin" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="label" optional="NO" attributeType="String" defaultValueString=""/>
+        <attribute name="x" optional="NO" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="y" optional="NO" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="place" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Place" inverseName="pins" inverseEntity="Place"/>
+        <relationship name="plan" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="FloorPlan" inverseName="pins" inverseEntity="FloorPlan"/>
+    </entity>
+</model>
